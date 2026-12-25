@@ -32,9 +32,12 @@ jobs:
       - name: Install Dart dependencies
         run: flutter pub get
 
-      - name: Install CocoaPods
+      - name: Install CocoaPods (if Podfile exists)
         working-directory: ios
-        run: pod install --repo-update
+        run: |
+          if [ -f Podfile ]; then
+            pod install --repo-update
+          fi
 
       - name: Build unsigned iOS release
         run: flutter build ios --release --no-codesign
