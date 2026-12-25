@@ -1,0 +1,66 @@
+git add .
+git commit -m "Release v4.2.1"
+git push origin app
+
+
+1. Основна інформація про додаток (Store Listing)
+
+• Назва додатка (до 30 символів):text
+Smart Lamp — керування світлом
+Будьте обачні, використовуючи код.
+• Короткий опис (до 80 символів):text
+Керування розумним світильником Smart Lamp через Bluetooth: режими, колір і OTA.
+Будьте обачні, використовуючи код.
+• Повний опис (до 4000 символів):text
+Smart Lamp — офіційний додаток для бездротового керування розумним світильником через Bluetooth Low Energy (BLE).
+
+Основні можливості:
+• Швидке парування з пристроєм Smart_Lamp та захищене підключення за токеном із підтвердженням сенсорною кнопкою на світильнику.
+• Плавне регулювання яскравості від 0% до 100% і вибір відтінку на інтерактивному колі кольорів.
+• 9 режимів підсвічування: статичний колір, зоряне сяйво, дихання, свічка, метеор, поліцейські вогні, веселка, режим «Гаргантюа» та власний режим.
+• Конструктор кільця з 16 світлодіодів: індивідуальний колір для кожного діода, ручний зсув по колу та автопрокрутка вліво або вправо з регулюванням швидкості.
+• Відображення рівня заряду акумулятора та попередження про критичний розряд.
+• Перевірка й бездротове оновлення прошивки світильника (OTA) напряму через Bluetooth.
+
+Додаток не потребує реєстрації, не показує рекламу та не збирає персональні дані. Усі налаштування режимів і параметри підключення зберігаються локально на вашому пристрої.
+Будьте обачні, використовуючи код.
+
+2. Пояснення дозволів Bluetooth та геолокації (для анкети й модерації)
+
+• BLUETOOTH_SCAN та BLUETOOTH_CONNECT (Android 12+):text
+Використовуються виключно для пошуку світильника Smart_Lamp поблизу, встановлення з'єднання через Bluetooth Low Energy, передачі команд керування світлом (яскравість, колір, режими) та оновлення прошивки пристрою (OTA). Для BLUETOOTH_SCAN встановлено прапорець neverForLocation.
+Будьте обачні, використовуючи код.
+• ACCESS_FINE_LOCATION (лише Android 11 і старіші, maxSdkVersion="30"):text
+На Android 11 та старіших версіях ОС вимагає цей дозвіл для сканування пристроїв Bluetooth Low Energy (BLE). Додаток не визначає, не зберігає та не передає координати користувача.
+Будьте обачні, використовуючи код.
+
+3. Підказки для розділу «Безпека даних» (Data safety) та політики
+
+• Політика конфіденційності: https://github.io (перевір, щоб сторінка відкривалася без помилки 404 і згадувала Bluetooth та відсутність збору персональних даних).
+• Чи збирає або передає додаток дані користувачів: Ні — усі ключі (last_connected_mac, lamp_auth_token, кольори 16 діодів) лежать лише локально в SharedPreferences, а HTTP-запит іде тільки на GitHub Releases за файлом прошивки.
+• Доступ до додатка для перевірки (App access): обери, що частина функцій потребує фізичного пристрою, і додай коротку примітку для рев'юера:text
+App connects via Bluetooth Low Energy to a physical ESP32-based Smart_Lamp night light (service UUID 4faac861-11a3-45d6-9667-307a79a81540). No account or login is required. Without physical hardware nearby, the app displays the pairing screen with a Bluetooth scan button.
+Будьте обачні, використовуючи код.
+• Категорія та реклама: категорія Дім і інтер'єр (або Інструменти), реклама — Ні, цільова аудиторія — 18+ (щоб не проходити додаткову сімейну сертифікацію Google Play).
+
+
+Ось англомовна версія картки Smart Lamp для Google Play Console (та App Store Connect), витримана в лімітах 30 / 80 / 4000 символів.
+App name (up to 30 characters)
+Smart Lamp — Light Control
+Short description (up to 80 characters)
+Control your Smart Lamp via Bluetooth: 9 lighting modes, custom ring & OTA.
+Full description (up to 4000 characters)
+Smart Lamp is the official companion app for controlling your Smart_Lamp night light wirelessly over Bluetooth Low Energy (BLE).
+Key features:
+• Quick pairing with Smart_Lamp and token-based connection confirmed with a touch on the lamp's sensor button.
+• Smooth brightness control from 0% to 100% and color selection on an interactive color wheel.
+• 9 lighting modes: static color, starry glow, breathing, candle, meteor, police lights, rainbow, Gargantua mode, and custom mode.
+• 16-LED ring editor: pick a color for each individual LED, rotate the pattern manually, or enable auto-rotation left or right with adjustable speed.
+• Live battery percentage indicator with a low-battery warning.
+• Wireless firmware updates (OTA) delivered directly to the lamp over Bluetooth.
+No account required, no ads, and no personal data collection. All lighting settings and pairing details stay stored locally on your device.
+Bluetooth and location permission notes
+BLUETOOTH_SCAN and BLUETOOTH_CONNECT (Android 12+):
+Used solely to discover nearby Smart_Lamp devices, connect over Bluetooth Low Energy, send lighting commands (brightness, color, modes), and install firmware updates (OTA). BLUETOOTH_SCAN declares the neverForLocation flag.
+ACCESS_FINE_LOCATION (Android 11 and lower, maxSdkVersion="30"):
+Required by older Android versions to scan for nearby Bluetooth Low Energy (BLE) devices. The app does not read, store, or share user location coordinates.

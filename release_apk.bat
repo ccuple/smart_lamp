@@ -10,10 +10,10 @@ set APP_VER=%APP_VER: =%
 set APP_VER_UNDERSCORE=%APP_VER:.=_%
 set TAG=v%APP_VER%
 
-echo Збірка версії %TAG%...
+echo Збірка APK версії %TAG%...
 call flutter build apk --release
 if %errorlevel% neq 0 (
-    echo Помилка під час збірки Flutter!
+    echo Помилка під час збірки APK!
     pause
     exit /b 1
 )
@@ -37,8 +37,31 @@ if not exist "%APK_PATH%" (
 
 echo Файл %APK_PATH% успішно створено!
 
-:: 2. Збираємо список файлів для завантаження (APK + опціонально version.txt і .ino.bin)
-set FILES="%APK_PATH%"
+echo Збірка AAB (Google Play) версії %TAG%...
+call flutter build appbundle --release
+if %errorlevel% neq 0 (
+    echo Помилка під час збірки AAB!
+    pause
+    exit /b 1
+)
+
+set DEFAULT_AAB=build\app\outputs\bundle\release\app-release.aab
+set AAB_PATH=build\app\outputs\bundle\release\SmartLamp_v%APP_VER%.aab
+
+if exist "%DEFAULT_AAB%" (
+    copy /y "%DEFAULT_AAB%" "%AAB_PATH%" >nul
+)
+
+if not exist "%AAB_PATH%" (
+    echo Помилка: файл %AAB_PATH% не знайдено!
+    pause
+    exit /b 1
+)
+
+echo Файл %AAB_PATH% успішно створено!
+
+:: 2. Збираємо список файлів для GitHub Release (APK + AAB + опціонально version.txt і .ino.bin)
+set FILES="%APK_PATH%" "%AAB_PATH%"
 
 set VER_TXT=
 if exist "firmware\version.txt" set VER_TXT=firmware\version.txt
@@ -57,7 +80,7 @@ if defined FW_BIN (
     set FILES=!FILES! "!FW_BIN!"
 )
 
-:: Вимикаємо HTTP/2 у Go-клієнті (часто рятує від HTTP 408 при завантаженні великих APK)
+:: Вимикаємо HTTP/2 у Go-клієнті (часто рятує від HTTP 408 при завантаженні великих файлів)
 set GODEBUG=http2client=0
 
 :: 3. Перевіряємо, чи існує реліз; якщо ні — створюємо разом із файлами та перевіряємо повторно
@@ -102,4 +125,6 @@ if %ATTEMPT% lss %MAX_RETRIES% (
 
 :DONE
 echo Готово!
+echo   APK: %APK_PATH%
+echo   AAB: %AAB_PATH%
 pause
