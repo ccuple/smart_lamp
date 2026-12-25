@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <!-- Основний сірий колір кнопки -->
+    <solid android:color="#2e2e2e" />
+
+    <!-- Початковий сірий бордер (товщина 3dp) -->
+    <stroke
+        android:id="@+id/button_stroke"
+        android:width="3dp"
+        android:color="#9E9E9E" />
+</shape>

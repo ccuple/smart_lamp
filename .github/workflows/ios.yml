@@ -1,0 +1,59 @@
+name: Build iOS IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - app
+
+permissions:
+  contents: write
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Read version from pubspec.yaml
+        id: version
+        run: |
+          APP_VER=$(grep '^version:' pubspec.yaml | sed -E 's/^version:[[:space:]]*([^+[:space:]]+).*/\1/')
+          echo "app_ver=$APP_VER" >> "$GITHUB_OUTPUT"
+          echo "tag=v$APP_VER" >> "$GITHUB_OUTPUT"
+
+      - name: Install Dart dependencies
+        run: flutter pub get
+
+      - name: Install CocoaPods
+        working-directory: ios
+        run: pod install --repo-update
+
+      - name: Build unsigned iOS release
+        run: flutter build ios --release --no-codesign
+
+      - name: Package IPA
+        run: |
+          mkdir -p build/ios/ipa/Payload
+          cp -r build/ios/iphoneos/Runner.app build/ios/ipa/Payload/
+          cd build/ios/ipa
+          zip -r "SmartLamp_v${{ steps.version.outputs.app_ver }}.ipa" Payload
+
+      - name: Upload IPA to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ steps.version.outputs.tag }}"
+          IPA_PATH="build/ios/ipa/SmartLamp_v${{ steps.version.outputs.app_ver }}.ipa"
+          if gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$IPA_PATH" --repo "${{ github.repository }}" --clobber
+          else
+            gh release create "$TAG" "$IPA_PATH" --repo "${{ github.repository }}" --title "Smart Lamp $TAG" --notes "Release $TAG"
+          fi
